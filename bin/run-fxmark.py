@@ -275,7 +275,8 @@ class Runner(object):
             if p.returncode is not 0:
                 break
         (umount_hook, self.umount_hook) = (self.umount_hook, [])
-        map(lambda hook: hook(), umount_hook);
+        for hook in umount_hook:
+            hook()
 
     def init_mem_disk(self):
         self.unset_loopdev()
